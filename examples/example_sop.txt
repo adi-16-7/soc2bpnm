@@ -1,0 +1,6 @@
+Receive customer support email.
+Check if the issue is billing-related.
+If yes, assign to Billing Queue.
+If no, assign to General Support Queue.
+Send acknowledgment email to customer.
+Close the triage step.

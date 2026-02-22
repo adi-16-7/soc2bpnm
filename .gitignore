@@ -1,0 +1,29 @@
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+
+# MacOS
+.DS_Store
+
+# Docker
+*.log
+
+# VSCode
+.vscode/
+
+# Misc
+*.swp
+.idea/
+
+# Build artifacts
+coverage/
+reports/

@@ -1,0 +1,64 @@
+Candidate Brief - Exercise: From SOP to BPMN
+In many enterprises, processes live as SOP documents (Word/PDF). We want to automatically transform these into BPMN 2.0 models that can be visualized in tools like bpmn.io. For this exercise, we don’t care about a pixel-perfect final diagram. We care about how you think: how you structure the code, model the problem, and design for extension.
+For this exercise, please build a small prototype that:
+Takes a simple SOP as input
+We’ll provide it as a .docx file.
+You can assume it’s reasonably structured (sections, numbered steps, basic if/then).
+Produces a BPMN 2.0 XML file as output
+Enough elements to represent the flow:
+start event
+end event
+tasks/activities
+decision points (gateways) where applicable
+sequence flows connecting them
+It does not have to be perfect or complete BPMN coverage.
+Is structured for extension
+Organize your code so it would be easy to:
+swap out the SOP parsing logic,
+improve how you detect decisions/branches,
+improve how you generate or lay out the BPMN.
+Examples 
+You don’t need to hard-code these; they illustrate the level of fidelity we expect.
+
+Example SOP fragment (input)
+Receive customer support email.
+Check if the issue is billing-related.
+If yes, assign to Billing Queue.
+If no, assign to General Support Queue.
+Send acknowledgment email to customer.
+Close the triage step.
+Example BPMN intent (output)
+One start event → “Triage started”
+Task → “Receive customer support email”
+Exclusive gateway → “Billing-related?” with:
+Sequence flow “Yes” → Task “Assign to Billing Queue”
+Sequence flow “No” → Task “Assign to General Support Queue”
+Task → “Send acknowledgment email to customer”
+Task or direct flow → end event “Triage completed”
+We don’t require your XML to match a specific schema beyond being a reasonable BPMN 2.0-style representation of this logic.
+
+
+Guidelines
+Use any language (Python preferred).
+You do not need:
+fancy UI,
+external services,
+to solve automatic layout perfectly.
+You do need:
+clear, readable code,
+sensible decomposition (e.g., parsing vs. mapping vs. generating),
+to document your assumptions.
+Deliverables
+In a Git repo, include:
+README.md with:
+how you approached the problem,
+key assumptions about the SOP format,
+brief notes on what you’d improve with more time,
+a small architecture diagram (can be text/ASCII, Markdown diagram, or a simple image) showing the main components, e.g.: SOP input → Parser → Internal Model → BPMN Generator → BPMN XML.
+Source code that:
+reads the provided SOP file (e.g. input_sop.docx or its extracted text),
+outputs a BPMN-style XML file (e.g. output.bpmn).
+Examples:
+At least one example SOP input and the corresponding generated BPMN output checked into the repo.
+We’ll use this for a 30-minute conversation to walk through your thinking and design.
+
